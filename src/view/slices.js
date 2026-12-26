@@ -89,7 +89,7 @@ class Slice {
 
 export class PriceSlice extends Slice {
   constructor(host, session) {
-    super(host, 'Across the Stock Price', [], (part) => {
+    super(host, 'Across The Stock Price', [], (part) => {
       const { half } = session.frame;
       session.place({ spot: Math.round((SPOT - half + part * 2 * half) * 4) / 4 });
     });
@@ -169,7 +169,7 @@ export class TimeSlice extends Slice {
     const s = this.scales(0, span, low, high);
     const drawn = (points) => points.map(([d, v]) => [s.x(d), s.y(v)]);
 
-    this.title.textContent = walk ? 'What Moved the Profit' : 'Through Time';
+    this.title.textContent = walk ? 'What Moved The Profit' : 'Through Time';
     this.setKeys(walk ? [['now', 'Profit'], ['time', 'Time'], ['moves', 'Price Moves']] : [['now', `Stock Stays at ${stock(spot)}`]]);
     this.areas(drawn(curves.now), s);
     const dayLabels = dayTicks(span).filter((d) => this.size.width > 420 || (d > span * 0.3 && d < span * 0.65));

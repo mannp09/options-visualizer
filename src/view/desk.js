@@ -10,7 +10,7 @@ import { dollars, limit, percent, stock, tone } from './format.js';
 const points = (value) => `${value > 0 ? '+' : value < 0 ? '\u2212' : ''}${Math.abs(value)} Points`;
 
 const SLIDERS = [
-  { key: 'span', label: 'Days to Expiration', show: (v) => `${v} Days` },
+  { key: 'span', label: 'Days To Expiration', show: (v) => `${v} Days` },
   { key: 'vol', label: 'Volatility', show: (v) => `${v}%` },
   { key: 'jump', label: 'Volatility Jump After Opening', show: points },
   { key: 'rate', label: 'Interest Rate', show: (v) => `${v}%`, step: 0.25 },
@@ -37,7 +37,7 @@ export class Desk {
   }
 
   buildStats() {
-    this.figures = Object.fromEntries(['Max Profit', 'Max Loss', 'Breakeven', 'Chance of Profit'].map((label) => {
+    this.figures = Object.fromEntries(['Max Profit', 'Max Loss', 'Breakeven', 'Chance Of Profit'].map((label) => {
       const value = el('dd');
       this.stats.append(el('div', {}, el('dt', {}, label), value));
       return [label, value];
@@ -70,7 +70,7 @@ export class Desk {
       const { legs } = session.trade;
       session.change({ legs: [...legs, { side: 1, kind: 'call', strike: SPOT, quantity: 1, days: spanOf(legs) }] });
     });
-    const flip = el('button', { type: 'button', class: 'pill' }, 'Flip Buy and Sell');
+    const flip = el('button', { type: 'button', class: 'pill' }, 'Flip Buy And Sell');
     flip.addEventListener('click', () => session.change({ legs: flipped(session.trade.legs) }));
     this.legs.append(names, this.list, el('div', { class: 'leg-actions' }, this.add, flip));
   }
@@ -121,7 +121,7 @@ export class Desk {
     put('Max Profit', limit(gain), tone(gain));
     put('Max Loss', limit(loss), tone(loss));
     put('Breakeven', crossings.length > 2 ? `${crossings.length} Prices` : crossings.join(', ') || 'None');
-    put('Chance of Profit', percent(chanceOfProfit(position), 1));
+    put('Chance Of Profit', percent(chanceOfProfit(position), 1));
 
     const values = { ...trade, span: position.span };
     for (const { key, input, output, show } of this.sliders) {

@@ -12,8 +12,8 @@ export function solver(host, session) {
   const price = el('output');
   const vol = el('b');
   const answer = el('p', { class: 'solved-vol', role: 'status' }, el('span', {}, 'Implied Volatility'), vol);
-  const use = el('button', { type: 'button', class: 'pill' }, 'Use It on the Hill');
-  host.append(el('label', { class: 'slider' }, el('span', {}, 'Price of the Call'), price, input), answer, use);
+  const use = el('button', { type: 'button', class: 'pill' }, 'Use It On The Hill');
+  host.append(el('label', { class: 'slider' }, el('span', {}, 'Price Of The Call'), price, input), answer, use);
 
   let found = null;
   const solve = () => {

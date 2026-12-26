@@ -32,7 +32,7 @@ const still = (text, least) => ({
 export const CHALLENGES = [
   {
     id: 'nothing',
-    title: 'Win if Nothing Happens',
+    title: 'Win If Nothing Happens',
     brief: 'You own a straddle. It needs the stock to move. Build a trade that wants it to sit still.',
     start: { ...MARKET, legs: [leg(1, 'put', 100), leg(1, 'call', 100)] },
     marker: { spot: SPOT, day: 30 },
@@ -52,7 +52,7 @@ export const CHALLENGES = [
   },
   {
     id: 'jump',
-    title: 'Survive a Volatility Jump',
+    title: 'Survive A Volatility Jump',
     brief: `You sold the 95 put and the 105 call. Tomorrow volatility jumps ${JUMP} points. Keep both strikes and survive it.`,
     start: { ...MARKET, legs: [leg(-1, 'put', 95), leg(-1, 'call', 105)] },
     marker: { ...START, day: 1 },
@@ -86,7 +86,7 @@ export const CHALLENGES = [
   },
   {
     id: 'cap',
-    title: `Cap the Loss at $${LOSS_CAP}`,
+    title: `Cap The Loss At $${LOSS_CAP}`,
     brief: 'You sold a put. It usually wins, but a crash would cost thousands. Put a floor under it.',
     start: { ...MARKET, legs: [leg(-1, 'put', 95)] },
     marker: { spot: 88, day: 30 },

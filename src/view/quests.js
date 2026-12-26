@@ -8,7 +8,7 @@ const write = ({ value, chance, daily }) => {
   if (value === undefined) return '';
   if (chance) return percent(value, 1);
   if (value === -Infinity) return 'No Limit';
-  return daily ? `${signed(value, 2)} a Day` : signed(value);
+  return daily ? `${signed(value, 2)} A Day` : signed(value);
 };
 
 export class Quests {
@@ -44,8 +44,9 @@ export class Quests {
     });
     this.hint = el('button', { type: 'button', class: 'pill' }, 'Hint');
     this.hint.addEventListener('click', () => {
-      this.text.textContent = challenge.hint;
-    });
+      this.text.append(el('span', { class: 'quest-hint' }, challenge.hint));
+      this.hint.disabled = true;
+    }, { once: true });
     const leave = el('button', { type: 'button', class: 'pill' }, 'Leave');
     leave.addEventListener('click', () => this.stop());
     this.box = el('div', { class: 'quest' },
@@ -76,16 +77,18 @@ export class Quests {
 
   win() {
     const index = CHALLENGES.indexOf(this.current);
-    const next = CHALLENGES[(index + 1) % CHALLENGES.length];
     this.won = true;
     this.solved.add(this.current.id);
-    this.title.textContent = 'You Got It';
+    const next = [...CHALLENGES.slice(index + 1), ...CHALLENGES.slice(0, index)].find(({ id }) => !this.solved.has(id));
+    this.title.textContent = next ? 'You Got It' : 'All Four Solved';
     this.text.textContent = this.current.lesson;
     this.box.classList.add('solved');
     const onward = el('button', { type: 'button', class: 'pill primary' }, 'Next');
-    onward.setAttribute('aria-label', `Next challenge: ${next.title}`);
-    onward.addEventListener('click', () => this.start(next));
-    this.hint.replaceWith(onward);
+    if (next) {
+      onward.setAttribute('aria-label', `Next challenge: ${next.title}`);
+      onward.addEventListener('click', () => this.start(next));
+      this.hint.replaceWith(onward);
+    } else this.hint.remove();
     this.buttons[index].textContent = 'Solved, Play Again';
     this.buttons[index].className = 'pill done';
     this.buttons[index].setAttribute('aria-label', `Solved, play again: ${this.current.title}`);
