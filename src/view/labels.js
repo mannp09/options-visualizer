@@ -12,6 +12,7 @@ export const PRICE_ROW = FRONT + 0.55;
 const SIDE = WIDTH / 2 + 0.05;
 const GAP = 6; // least space between two labels, in pixels
 const AWAY = 10; // space between a side label and the hill, in pixels
+const AWAY_ABOVE = 0.06; // from above high ground leans outward, so a share of the width
 
 export class Labels {
   constructor(overlay) {
@@ -36,7 +37,7 @@ export class Labels {
       text: value ? signed(value) : '$0', point: new Vector3(-near * SIDE, yOf(now, value), FRONT), align: near > 0 ? 1 : 0, nudge: -near * AWAY, strong: !value,
     });
     const day = (value, text = dayName(value, span)) => ({
-      text, point: new Vector3(near * SIDE, 0, zOf(now, value)), align: near > 0 ? 0 : 1, nudge: near * AWAY, strong: value === 0 || value === span,
+      text, point: new Vector3(near * SIDE, 0, zOf(now, value)), align: near > 0 ? 0 : 1, nudge: near * (tilt < 1.25 ? AWAY : view.size.width * AWAY_ABOVE), strong: value === 0 || value === span,
     });
 
     list.push(price(SPOT));
