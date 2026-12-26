@@ -1,5 +1,5 @@
 {
-  "name": "time-decay",
+  "name": "3d-options-visualizer",
   "version": "1.0.0",
   "description": "An options trade as a landscape you can walk. Price, days and profit as a 3D surface, with a tested Black-Scholes core.",
   "type": "module",
