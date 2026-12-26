@@ -1,8 +1,8 @@
-# 3D Options Visualizer
+# Options Visualizer
 
 **An options trade as a landscape you can walk.** Stock price runs across, days run back, and height is profit. Drag a strike and the hill moves.
 
-### [Open The 3D Options Visualizer](https://mannp09.github.io/3d-options-visualizer/)
+### [Open The Options Visualizer](https://mannp09.github.io/options-visualizer/)
 
 ![An iron condor as a lit block of terrain: a green ridge between two red valleys, crossed by two hundred white price paths, with a histogram of where they ended](preview.png)
 
@@ -53,8 +53,8 @@ Prices and Greeks are checked against worked examples in John Hull's *Options, F
 ## Run It
 
 ```sh
-git clone https://github.com/mannp09/3d-options-visualizer.git
-cd 3d-options-visualizer
+git clone https://github.com/mannp09/options-visualizer.git
+cd options-visualizer
 npx serve .
 ```
 
