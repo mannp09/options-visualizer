@@ -1,0 +1,60 @@
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: clamp(32px, 4vw, 52px); }
+.slice-head { display: grid; gap: 6px; }
+.key { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; color: var(--ink-2); }
+.key span::before { content: ''; display: inline-block; width: 14px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 2px solid currentColor; }
+.key .now { color: var(--ink); }
+.key .now::before { border-top-width: 3px; }
+.key .today::before { border-top-style: dashed; }
+.key .end { color: #8e8e93; }
+.key .move::before { height: 10px; border: 0; border-radius: 2px; background: rgb(41 151 255 / 0.32); }
+.key .time { color: #ffb340; }
+.key .moves { color: #a99bff; }
+.slice svg { display: block; width: 100%; height: 300px; margin-top: 16px; overflow: visible; cursor: ew-resize; touch-action: pan-y; }
+.slice text { font-size: 12px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.slice .axis { stroke: rgb(255 255 255 / 0.1); }
+.slice .zero { stroke: rgb(255 255 255 / 0.45); }
+.slice .band { fill: rgb(41 151 255 / 0.13); }
+.slice .hump { fill: rgb(41 151 255 / 0.3); }
+.slice path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.slice .gain { fill: rgb(48 209 88 / 0.22); }
+.slice .pain { fill: rgb(255 105 97 / 0.15); }
+.slice .line-now { stroke: var(--ink); stroke-width: 3; }
+.slice .line-end { stroke: #8e8e93; stroke-width: 1.75; }
+.slice .line-today { stroke: var(--ink-2); stroke-width: 1.75; stroke-dasharray: 2 6; }
+.slice .line-time { stroke: #ffb340; stroke-width: 2; }
+.slice .line-moves { stroke: #a99bff; stroke-width: 2; }
+.slice .strike { stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 1 5; stroke-linecap: round; }
+.slice .here { stroke: rgb(255 255 255 / 0.4); }
+.slice .dot { fill: #fff; stroke: var(--card); stroke-width: 4; }
+.slice .note { min-height: 42px; margin-top: 14px; font-size: 14px; line-height: 21px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.quests { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: clamp(32px, 4vw, 52px); }
+.quests li { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; }
+.quests p { margin: 10px 0 20px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.quests .pill { justify-self: start; }
+.quests .done { color: var(--up); }
+
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: clamp(32px, 4vw, 52px); }
+.trio p, .plain, .facts { font-size: 15px; line-height: 1.47; color: var(--ink-2); }
+.trio h3 + * { margin-top: 12px; }
+.facts dt { font-size: 14px; font-weight: 700; color: var(--ink); }
+.facts dd { margin: 0 0 12px; }
+.facts dd:last-child { margin: 0; }
+.plain { padding: 0; list-style: none; display: grid; gap: 8px; }
+.trio .notice { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hair); font-weight: 600; color: var(--ink); }
+#solver { margin-top: 20px; }
+.trio .solved-vol { margin: 22px 0 26px; font-size: 48px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.solved-vol b { font-weight: 700; }
+.solved-vol span { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.5; color: var(--ink-2); }
+
+@media (max-width: 1080px) {
+  .quests { grid-template-columns: 1fr 1fr; }
+  .trio { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .duo { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .quests { grid-template-columns: 1fr; }
+  .slice svg { height: 240px; }
+}

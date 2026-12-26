@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Time Decay: An Options Trade as a Landscape</title>
+  <meta name="description" content="Stock price across, days going back, profit as height. Drag the strikes, change volatility and watch the hill deform. Education, not advice.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Time Decay">
+  <meta property="og:description" content="An options trade as a landscape you can walk.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mannp09.github.io/time-decay/">
+  <meta property="og:image" content="https://mannp09.github.io/time-decay/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/stage.css">
+  <link rel="stylesheet" href="styles/sections.css">
+</head>
+<body>
+  <a class="skip" href="#hill">Skip to the landscape</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top">Time Decay</a>
+      <nav aria-label="Sections">
+        <a href="#slices">Slices</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#model">Model</a>
+        <a href="https://github.com/mannp09/time-decay">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>Time Decay</h1>
+      <p class="lede">An options trade as a landscape you can walk.</p>
+    </div>
+
+    <section id="hill" aria-label="The landscape">
+      <div class="tabs-wrap" id="presets-wrap">
+        <div class="tabs" id="presets" role="group" aria-label="Strategy"></div>
+      </div>
+      <div class="wide" id="quest" hidden></div>
+
+      <div class="wide bench">
+        <div class="walk">
+          <dl class="readout" id="readout" aria-label="At the marker"></dl>
+          <div class="stage" id="stage">
+            <canvas id="scene" tabindex="0" role="img" aria-label="Profit as a landscape. Arrow keys turn it, plus and minus zoom."></canvas>
+            <div class="overlay" id="overlay"></div>
+            <div class="stage-top">
+              <div class="legend">
+                <select id="color" aria-label="Color the hill by"></select>
+                <div class="scale" id="scale" aria-hidden="true"></div>
+                <p id="color-note"></p>
+              </div>
+              <div class="seg" id="views" role="group" aria-label="View"></div>
+            </div>
+            <p class="no-webgl" id="no-webgl" hidden>This browser cannot draw the 3D landscape. The slices, the numbers and the legs below still work.</p>
+          </div>
+          <div class="transport">
+            <button class="pill primary" id="play" type="button">Play It Out</button>
+            <button class="pill" id="swarm" type="button">Run 200 Paths</button>
+            <label class="day"><span id="day-label"></span>
+              <input type="range" id="day" min="0" max="30" step="1" value="0" aria-label="Day of the trade"></label>
+          </div>
+          <p class="caption" id="caption" role="status"></p>
+        </div>
+
+        <aside class="card desk" aria-label="The trade">
+          <div class="desk-head">
+            <h2 id="trade-name"></h2>
+            <p id="trade-cost"></p>
+          </div>
+          <dl class="stats" id="stats"></dl>
+          <div class="seg wide-seg" id="desk-tabs" role="group" aria-label="Edit"></div>
+          <div id="market"></div>
+          <div id="legs" hidden></div>
+          <p class="small">A made-up $100 stock. Education, not advice.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="slices" aria-labelledby="slices-title">
+      <div class="head">
+        <h2 id="slices-title">Cut It Two Ways</h2>
+        <p class="lede">The same trade as two flat charts. Drag either one and the marker moves with you.</p>
+      </div>
+      <div class="wide duo" id="slice-cards"></div>
+    </section>
+
+    <section class="block" id="challenges" aria-labelledby="challenges-title">
+      <div class="head">
+        <h2 id="challenges-title">Four Challenges</h2>
+        <p class="lede">Each one hands you a trade with a problem. The model checks your answer.</p>
+      </div>
+      <ol class="wide quests" id="quests"></ol>
+    </section>
+
+    <section class="block" id="model" aria-labelledby="model-title">
+      <div class="head">
+        <h2 id="model-title">Under the Hill</h2>
+        <p class="lede">Every height comes from one formula, Black-Scholes-Merton, on a made-up $100 stock.</p>
+      </div>
+      <div class="wide trio">
+        <article class="card">
+          <h3>Volatility From a Price</h3>
+          <p>Markets quote prices, not volatility. Set what a $100 call with 30 days costs and see the volatility that explains it.</p>
+          <div id="solver"></div>
+        </article>
+        <article class="card">
+          <h3>What Feeds the Formula</h3>
+          <dl class="facts">
+            <dt>Profit</dt><dd>Fair price on that day, minus fair price when you opened. One contract is 100 shares.</dd>
+            <dt>Odds</dt><dd>A lognormal walk with the same volatility and rate that price the options.</dd>
+            <dt>Dashed Lines</dt><dd>One standard deviation. About 68% of walks are between them on any day.</dd>
+            <dt>Average</dt><dd>At fair prices, a high chance of profit is not an edge. The rare losses are bigger.</dd>
+          </dl>
+        </article>
+        <article class="card">
+          <h3>What It Leaves Out</h3>
+          <ul class="plain">
+            <li>Volatility is one constant number, the same for every strike and date.</li>
+            <li>Options are European: exercise only at expiration.</li>
+            <li>No fees, no bid-ask spread, no margin and no taxes.</li>
+            <li>Prices move smoothly, with no gaps or crashes.</li>
+            <li>Dividends are a steady yield. Dividends collected on shares and interest on cash are not counted as profit.</li>
+          </ul>
+          <p class="notice">Education, not advice. Nothing here is a real stock or a real quote.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wide">
+      <p>Made by <a href="https://mannp.com">Mann Patel</a></p>
+      <p><a href="https://github.com/mannp09/time-decay">Source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
