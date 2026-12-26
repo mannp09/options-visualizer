@@ -4,13 +4,16 @@
 import { frameFor } from './frame.js';
 import { clamp, open, SPOT } from './trade.js';
 
+/** The market a trade starts in, unless the address says otherwise. */
+export const MARKET = { vol: 25, jump: 0, rate: 4, dividend: 0 };
+
 export class Session {
-  constructor({ legs, vol = 25, jump = 0, rate = 4, dividend = 0, color = 'profit' }) {
+  constructor({ legs, color = 'profit', ...market }) {
     this.listeners = new Set();
     this.color = color;
     this.marker = { spot: SPOT, day: 0 };
     this.frame = null;
-    this.setTrade({ legs, vol, jump, rate, dividend });
+    this.setTrade({ legs, ...MARKET, ...market });
   }
 
   setTrade(trade, held = false) {

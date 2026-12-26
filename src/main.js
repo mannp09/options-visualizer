@@ -3,7 +3,7 @@
 import { COLOR_NOTES } from './content/colors.js';
 import { PRESETS, recognize } from './content/presets.js';
 import { parseHash, toHash } from './core/share.js';
-import { Session } from './core/session.js';
+import { MARKET, Session } from './core/session.js';
 import { Desk } from './view/desk.js';
 import { choices, el, fill } from './view/dom.js';
 import { dayName } from './view/format.js';
@@ -105,6 +105,6 @@ refresh();
 addEventListener('hashchange', () => {
   const { color: paint, ...trade } = parseHash(location.hash);
   if (!trade.legs) return;
-  session.change(trade);
+  session.change({ ...MARKET, ...trade });
   if (paint) session.paint(paint);
 });
